@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Pay</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+  <h2>Amount: ₹{{ amount_rupees }}</h2>
+  <button id="rzp-button">Pay with Razorpay</button>
+
+  <form id="success-form" action="{{ url_for('payment_success') }}" method="POST" style="display:none">
+    <input type="hidden" name="razorpay_payment_id" id="razorpay_payment_id">
+    <input type="hidden" name="razorpay_order_id" id="razorpay_order_id">
+    <input type="hidden" name="razorpay_signature" id="razorpay_signature">
+  </form>
+
+  <script>
+    var options = {
+      "key": "{{ razorpay_key }}",
+      "amount": "{{ amount_paise|int }}",
+      "currency": "INR",
+      "name": "Hotel App",
+      "description": "Order {{ order.id }}",
+      "order_id": "{{ order.id }}",
+      "handler": function (response){
+        // Post back for server-side signature verification
+        document.getElementById('razorpay_payment_id').value = response.razorpay_payment_id;
+        document.getElementById('razorpay_order_id').value = response.razorpay_order_id;
+        document.getElementById('razorpay_signature').value = response.razorpay_signature;
+        document.getElementById('success-form').submit();
+      },
+      "prefill": {},
+      "theme": {"color": "#3399cc"}
+    };
+    var rzp = new Razorpay(options);
+    document.getElementById('rzp-button').onclick = function(e){
+      rzp.open();
+      e.preventDefault();
+    }
+  </script>
+</body>
+</html>

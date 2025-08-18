@@ -1,0 +1,9 @@
+body { font-family: Arial, sans-serif; max-width: 720px; margin: 30px auto; }
+nav a { margin-right: 10px; }
+.flash { list-style: none; padding: 0; }
+.flash li { padding: 10px; margin: 8px 0; border-radius: 6px; }
+.flash li.success { background: #e8f7ee; border: 1px solid #7fd39a; }
+.flash li.error { background: #fde8e8; border: 1px solid #f5a2a2; }
+label { font-weight: bold; }
+input, textarea { width: 100%; max-width: 500px; padding: 8px; }
+button { padding: 8px 16px; cursor: pointer; }

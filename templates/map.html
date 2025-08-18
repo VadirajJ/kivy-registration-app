@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Google Maps Test</title>
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_REAL_API_KEY"></script>
+  <script>
+    function initMap() {
+      var india = { lat: 20.5937, lng: 78.9629 };
+      var map = new google.maps.Map(document.getElementById("map"), {
+        zoom: 5,
+        center: india
+      });
+      new google.maps.Marker({ position: india, map: map });
+    }
+  </script>
+</head>
+<body onload="initMap()">
+  <h3>Google Maps Test</h3>
+  <div id="map" style="height:500px; width:100%;"></div>
+</body>
+</html>

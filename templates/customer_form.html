@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Hotel Management - Customer Details</h2>
+<form method="POST">
+  <label>Customer Name</label><br>
+  <input type="text" name="customer_name" required><br><br>
+
+  <label>Phone (10 digits)</label><br>
+  <input type="text" name="phone" maxlength="10" required><br><br>
+
+  <label>Hotel Name</label><br>
+  <input type="text" name="hotel_name" required><br><br>
+
+  <label>Email</label><br>
+  <input type="email" name="email" required><br><br>
+
+  <label>Address</label><br>
+  <textarea name="address" required></textarea><br><br>
+
+  <label>Aadhaar / PAN</label><br>
+  <input type="text" name="id_number" maxlength="12" required placeholder="12-digit Aadhaar or PAN ABCDE1234F"><br><br>
+
+  <label>City</label><br>
+  <input type="text" name="city" required><br><br>
+
+  <button type="submit">Submit</button>
+</form>
+<p><a href="{{ url_for('home') }}">Back to Home</a></p>
+{% endblock %}
